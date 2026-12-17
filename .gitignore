@@ -72,3 +72,6 @@ docs/*.pdf
 # -------------------------
 CHANGES_*.md
 FRONTEND.md
+
+# eval scratch output
+chunks.txt

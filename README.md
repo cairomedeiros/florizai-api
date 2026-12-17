@@ -126,7 +126,7 @@ step once the corpus or the number of services grows; before that it would be co
 **Fixed-size chunks (1000 chars, 200 overlap).** Simplest thing that works on two PDFs. The overlap
 keeps sentences that cross a boundary retrievable from either side.
 
-**Top-8 instead of top-3.** The corpus is small (63 chunks), so pulling more neighbours is almost
+**Top-8 instead of top-3.** The corpus is small (52 chunks), so pulling more neighbours is almost
 free and catches relevant chunks whose embedding got noisy from table-heavy PDF text. With a bigger
 corpus this should become re-ranking, not a bigger `n_results`.
 

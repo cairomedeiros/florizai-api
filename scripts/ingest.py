@@ -1,6 +1,7 @@
-"""Loads the plant docs into Chroma. Run once: python scripts/ingest.py"""
+"""Loads the plant docs into Chroma. Safe to re-run: python scripts/ingest.py (rebuilds the collection from scratch)"""
 import pathlib, chromadb
 from pypdf import PdfReader
+from chromadb.errors import NotFoundError
 
 DOCS_DIR = pathlib.Path("docs")
 CHUNK, OVERLAP = 1000, 200
@@ -16,6 +17,11 @@ def chunks(text):
 
 def main():
     client = chromadb.PersistentClient(path="./chroma")
+
+    try:
+        client.delete_collection("plantas")
+    except NotFoundError:
+        pass
     col = client.get_or_create_collection("plantas")
     docs, ids, metas = [], [], []
     for f in DOCS_DIR.glob("*"):
