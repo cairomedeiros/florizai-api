@@ -141,16 +141,31 @@ with no LLM call.
 
 | Metric | Value |
 |--------|-------|
-| Hit@3 | 2/4 |
-| Hit@8 | 2/4 |
-| MRR | 0.50 |
+| Hit@3 | 14/20 |
+| Hit@8 | 16/20 |
+| MRR | 0.64 |
 
-The eval set is small (4 questions), so treat this as a baseline, not a benchmark.
+20 questions, each scored against hand-labeled chunk ids (a chunk counts if it contains part of the
+answer, checked against the original PDF layout). It includes 5 paraphrases and 4 Portuguese
+questions that mirror 4 English ones. Still small: a baseline, not a benchmark.
 
-**What the misses show:** both failures are light questions ("low light", "bright light"). The top
-results are chunks about the *physics* of light (PPFD, spectrum, grow lamps) from the more technical
-PDF, while the care-guide chunks that actually answer the question rank lower. The default
-embedder matches the topic ("light") but not the intent ("which plants / how much").
+| Slice | Hit@3 | MRR |
+|-------|-------|-----|
+| 4 English questions | 4/4 | 1.00 |
+| Same 4 in Portuguese | 2/4 | 0.41 |
+| Care-sheet lighting questions | 1/4 | 0.25 |
+
+**What the misses show:**
+- **Tables break retrieval.** 3 of the 4 misses are lighting questions about the care sheet. It
+  answers "which plants" in a multi-column table, and `pypdf` flattens it: the plant lists land in
+  one chunk and the category headers ("FOR SHADE", "FOR BRIGHT, INDIRECT SUN") in another, so no
+  single chunk links a plant to its light level. Even "how much light" misses, losing to the other
+  PDF's chunks on light physics (PPFD, spectrum). Next: a layout-aware extractor, measured
+  before/after.
+- **Portuguese is weaker on the same questions.** The default embedder is English-first. One PT
+  question ranks the right chunk at 7, one misses entirely. Next: try a multilingual embedder.
+- **Caveat:** the questions were written while reading the chunks, so they share vocabulary with the
+  text. Expect real user questions to score lower; the paraphrases are the closer proxy.
 
 ## RAG: known limitations and next steps
 

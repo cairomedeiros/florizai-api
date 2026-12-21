@@ -8,6 +8,22 @@ EVAL = [
     ("how much light does a plant in low light need?", ["HouseplantsCareSheet-0", "HouseplantsCareSheet-7"]),
     ("what is the common name of Sansevieria?", ["HouseplantsCareSheet-3", "HouseplantsCareSheet-6", "HouseplantsCareSheet-7", "HouseplantsCareSheet-8"]),
     ("which plants like bright light?", ["HouseplantsCareSheet-3", "HouseplantsCareSheet-4", "HouseplantsCareSheet-5", "HouseplantsCareSheet-7"]),
+    ("what is the leading cause of death in houseplants?", ["CaringforPlants_v2-4"]),
+    ("how do I know when my plant needs water again?", ["CaringforPlants_v2-4", "CaringforPlants_v2-5"]),
+    ("my plant is wilting even though I water it twice a day, why?", ["CaringforPlants_v2-4", "CaringforPlants_v2-5", "CaringforPlants_v2-6"]),
+    ("what does N-P-K mean on a fertilizer bag?", ["CaringforPlants_v2-15"]),
+    ("how do I prevent transplant shock?", ["CaringforPlants_v2-11", "CaringforPlants_v2-13"]),
+    ("the roots are coming out of the bottom of the pot, what should I do?", ["CaringforPlants_v2-13"]),
+    ("what soil pH do blueberries prefer?", ["CaringforPlants_v2-32", "CaringforPlants_v2-33"]),
+    ("what is photoperiod?", ["CaringforPlants_v2-8", "CaringforPlants_v2-9"]),
+    ("how many hours of light does a plant need to flower?", ["CaringforPlants_v2-8", "CaringforPlants_v2-9"]),
+    ("how can I keep a plant in total darkness for an experiment?", ["CaringforPlants_v2-22", "CaringforPlants_v2-23"]),
+    ("is tap water ok for my plants?", ["CaringforPlants_v2-4", "CaringforPlants_v2-32"]),
+    ("when is the best time to repot a plant?", ["HouseplantsCareSheet-2"]),
+    ("qual a principal causa de morte de plantas de casa?", ["CaringforPlants_v2-4"]),
+    ("qual pH do solo os mirtilos preferem?", ["CaringforPlants_v2-32", "CaringforPlants_v2-33"]),
+    ("o que é fotoperíodo?", ["CaringforPlants_v2-8", "CaringforPlants_v2-9"]),
+    ("quando é a melhor época pra trocar a planta de vaso?", ["HouseplantsCareSheet-2"])
     ]
 
 
